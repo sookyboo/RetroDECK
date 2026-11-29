@@ -36,8 +36,14 @@ Debian:
 ```bash
 sudo apt-get update
 sudo apt-get install -y \
-  flatpak flatpak-builder gettext-base jq p7zip-full unzip curl git python3
+  flatpak flatpak-builder gettext-base jq p7zip-full unzip curl git python3 \
+  zlib1g-dev
 ```
+
+`zlib1g-dev` provides the unversioned `libz.so` needed to run the Steam ROM
+Manager AppImage's extraction runtime. Without it, the component build fails
+when extracting Steam ROM Manager even if the zlib runtime (`libz.so.1`) is
+installed.
 
 Keep Flatpak build dependencies in this workspace instead of the host's
 default user installation. Set a custom Flatpak user directory from the
