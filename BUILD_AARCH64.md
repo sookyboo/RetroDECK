@@ -155,6 +155,10 @@ Installing from the local repo avoids importing the single-file bundle, which
 can use substantial memory on low-memory devices:
 
 ```bash
+cd "$HOME/dev/retrodeck"
+export FLATPAK_USER_DIR="$PWD/.flatpak-user"
+cd RetroDECK-arm-0.11.0
+
 flatpak remote-add --user --no-gpg-verify --if-not-exists \
   retrodeck-arm-0.11.0-local "$PWD/repo-arm64"
 
@@ -166,8 +170,14 @@ flatpak install --user --arch=aarch64 \
 Launch it with:
 
 ```bash
+cd "$HOME/dev/retrodeck"
+export FLATPAK_USER_DIR="$PWD/.flatpak-user"
 flatpak run --user net.retrodeck.retrodeck//arm-0.11.0
 ```
+
+Keep `FLATPAK_USER_DIR` exported for these commands. This ensures Flatpak uses
+the same workspace-local installation that contains the Flathub remote and
+the KDE runtime installed during the build.
 
 ## Optional: create and install a single-file bundle
 
@@ -190,6 +200,10 @@ flatpak build-bundle \
 Install the bundle with:
 
 ```bash
+cd "$HOME/dev/retrodeck"
+export FLATPAK_USER_DIR="$PWD/.flatpak-user"
+cd RetroDECK-arm-0.11.0
+
 flatpak install --user --bundle \
   output/RetroDECK-0.11.0-aarch64.flatpak
 ```
